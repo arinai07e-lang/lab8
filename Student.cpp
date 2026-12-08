@@ -2,7 +2,7 @@
 #include "Course.h"
 
 
-Student::Student(const std::string& name) : name_(name) {}
+//Student::Student(const std::string& name) : name_(name) {}
 
 void Student::enroll(Course* c){
     if (c==nullptr) return;
@@ -23,3 +23,14 @@ const std::vector<Course*>& Student::getCourses() const{
 //std::string Student::getStatus() const {return "Student";}
 
 //int Student::getTuition() const {return 0;}
+
+int Student::count_ = 0;
+Student::Student(const std::string& name): name_(name) {
+ ++count_;
+}
+
+Student::~Student() { --count_;}
+
+int Student::getCount() {
+ return count_;
+}

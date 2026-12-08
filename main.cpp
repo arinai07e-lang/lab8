@@ -8,11 +8,13 @@
 #include <vector>
 
 int main() {
- std::cout << Professor::getCount() << "\n"; // 0
+ std::cout << Student::getCount() << "\n"; // 0
  {
- Professor ivanov("Ivanov");
- Professor petrova("Petrova");
- std::cout << Professor::getCount() << "\n"; // 2
+ BudgetStudent alice("Alice", 1000);
+ PaidStudent bob("Bob", 200000);
+ std::cout << Student::getCount() << "\n"; // 2
  }
- std::cout << Professor::getCount() << "\n"; // 0
+ std::cout << Student::getCount() << "\n"; // 0
+  std::cout << Student::getCount() << "\n";
 }
+
