@@ -1,17 +1,15 @@
 #include "BudgetStudent.h"
-#include <iostream>
-
-BudgetStudent::BudgetStudent(const std::string& name, int scholarship): Student(name), scholarship_(scholarship) {}
-
-std::string BudgetStudent::getStatus() const{
-    return "Budget";
+int BudgetStudent::count_ = 0;
+BudgetStudent::BudgetStudent(const std::string& name)
+ : Student(name) {
+ ++count_;
 }
-
-int BudgetStudent::getScholarship() const {
-
-    return scholarship_;
+BudgetStudent::~BudgetStudent() {
+ --count_;
 }
-
-//std::string Student::getStatus() const {return "Student";}
-
-int BudgetStudent::getTuition() const {return 0;}
+std::string BudgetStudent::getStatus() const { return "Budget";
+}
+int BudgetStudent::getTuition() const { return 0; }
+int BudgetStudent::getCount() {
+ return count_;
+}

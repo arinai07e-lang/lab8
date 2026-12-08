@@ -1,8 +1,20 @@
 #include "Student.h"
 #include "Course.h"
+#include "BudgetStudent.h"
+#include "PaidStudent.h"
+#include <string.h>
 
 
 //Student::Student(const std::string& name) : name_(name) {}
+
+std::string Student::getStatusSummary() {
+ return "Total students: " + std::to_string(getCount())
+ + " (Budget: " + std::to_string(BudgetStudent::getCount
+())
+ + ", Paid: " + std::to_string(PaidStudent::getCount())
++ ")";
+}
+
 
 void Student::enroll(Course* c){
     if (c==nullptr) return;

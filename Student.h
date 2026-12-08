@@ -18,6 +18,8 @@ int getCourseCount() const;
 virtual std::string getStatus() const = 0;
  virtual int getTuition() const = 0;
  static int getCount();
+
+ static std::string getStatusSummary();
 private:
  static int count_;
  std::string name_;
